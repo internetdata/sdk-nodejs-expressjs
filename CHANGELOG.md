@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.0 - 2026-11-29
+
+### Breaking changes
+
+- Require @internetdata/internetdata 3.0.0: a capped lookup fails open and is logged, absent members read absent ([`51ea8f2`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/51ea8f2c3cf5daa5b72fea357e49dfc89639dffc))
+
 ## 1.1.3 - 2026-11-29
 
 ### Features
