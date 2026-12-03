@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.2 - 2026-12-03
+
+### Features
+
+- Require @internetdata/internetdata 3.2.0: reverse_ip, reverse_asn, reverse_ns, reverse_mx and a domain's company ([`d4c69dd`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/d4c69dd372012a489f286fe650b8fe60e0380ef5))
+
 ## 2.0.1 - 2026-11-29
 
 ### Fixes
