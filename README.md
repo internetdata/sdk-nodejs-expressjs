@@ -15,7 +15,7 @@ npm install internetdata-express
 
 Requires Node.js 22 or newer and Express 4.18 or newer. TypeScript types are included.
 
-Without an API key a lookup answers the basics: the country and the network behind the address, Tor, relay and anycast. The address's company and its abuse contact come with a free key's full answers or a paid plan, so the basics leave them out. Every lookup your app makes comes from your server's one address, though, and a source address's lookups without a key are limited each UTC day, so a busy site will see them refused; a free key answers past that. A paid plan answers every field, VPN, the proxy flags, hosting, CDN, bots, carriers, satellites, the service flags, the company and the city among them; create a key in the [console](https://app.internetdata.io). A free key answers every field on its organization's first lookups each UTC day, then each lookup fails as `quota_exceeded` ([below](#when-a-lookup-fails)).
+**Start with a free API key**, no card needed: create one in the [console](https://app.internetdata.io) and pass it in. A free key answers the basics on its organization's quota: the Tor, relay and anycast flags, the hostname, `location` to the country and `asn` without its `type`. Past the quota, each lookup fails as `quota_exceeded` until the quota resets ([below](#when-a-lookup-fails)). The Data plan answers every field, the company and its abuse contact, the VPN and proxy flags, the city, WHOIS and the services among them, at the volume you need ([pricing](https://internetdata.io/pricing)).
 
 ```js
 import express from 'express';
@@ -45,7 +45,7 @@ app.use(internetdata({
 }));
 ```
 
-A condition is written in the shape of a result, and only the members you name are considered, so it can refuse on anything in the answer. The country works on every plan, and so do `isTor`, `isRelay` and `isAnycast`; the others here need a paid plan or a free key's full answers:
+A condition is written in the shape of a result, and only the members you name are considered, so it can refuse on anything in the answer. The country works on every plan, and so do `isTor`, `isRelay` and `isAnycast`; the others here need a paid plan:
 
 ```js
 blockCondition: { asn: { type: 'hosting' } }                          // the network's type
@@ -81,7 +81,7 @@ app.use(internetdata({
 }));
 ```
 
-A client claiming to be a crawler from an address its operator does not vouch for reads `spoofed`, so `blockCondition: { userAgent: { verdict: 'spoofed' } }` refuses a forged crawler. Any other agent, or none, is not sent, since its verdict could only be `not_bot`. One address is looked up with at most four crawler agents an hour: past those its lookup sends none, and a request passes as a crawler only where the answer's `bot.verified` is true. It is off by default, and then no agent is sent and the cache keeps one answer per address rather than one per address and agent. A verdict needs a paid plan or a free key's full answers: a served answer without one is reported once under `onMissingField`.
+A client claiming to be a crawler from an address its operator does not vouch for reads `spoofed`, so `blockCondition: { userAgent: { verdict: 'spoofed' } }` refuses a forged crawler. Any other agent, or none, is not sent, since its verdict could only be `not_bot`. One address is looked up with at most four crawler agents an hour: past those its lookup sends none, and a request passes as a crawler only where the answer's `bot.verified` is true. It is off by default, and then no agent is sent and the cache keeps one answer per address rather than one per address and agent. A verdict needs a paid plan: a served answer without one is reported once under `onMissingField`.
 
 ## Where the client address comes from
 
@@ -135,13 +135,13 @@ app.get('/', (req, res) => {
 
 Pass `failClosed: true` to block instead. Private addresses are answered locally and never fail, so this will not lock you out in development.
 
-A key whose organization has used up its lookups with every field (a free key's full answers for the UTC day, a paid key's quota or overage cap) is answered with the basics, and the client library raises `quota_exceeded` for that answer, so the middleware treats it as a failed lookup too: the request goes through with `req.internetdata.error.kind` `quota_exceeded` and no `req.internetdata.result`, an error-level log naming `quota_exceeded` goes to `console.error` (or the `onError` you pass) once a minute at most, and `failClosed: true` refuses it. The basics are still on `req.internetdata.error.result` if you want them:
+A key whose organization has spent its quota is refused with a `429`, which the client library raises as `quota_exceeded`, so the middleware treats it as a failed lookup: the request goes through with `req.internetdata.error.kind` `quota_exceeded` and no `req.internetdata.result`, and `failClosed: true` refuses it. An answer whose `capReached` is true (none is today) fails the same way, with its basics on `req.internetdata.error.result` and an error-level log naming `quota_exceeded` on `console.error` (or the `onError` you pass) once a minute at most:
 
 ```js
 app.get('/', (req, res) => {
     const { result, error } = req.internetdata;
     if (error?.kind === 'quota_exceeded') {
-        res.send(`Hello, visitor from ${error.result.location.country_name}`);   // the basics
+        res.send('Hello, visitor');   // the quota is spent until it resets
         return;
     }
     res.send(`Hello, visitor from ${result?.location.country_name ?? 'somewhere'}`);
@@ -168,7 +168,7 @@ Beyond a few million distinct visitors a day, stop calling the API per request: 
 
 ## Absent is not false
 
-The basics, what a lookup answers without a key, leave out `isVpn`, `isHosting`, `isCdn`, the four proxy flags, `isBot`, `isCarrier`, `isSatellite` and the five service flags, the detail behind them, `userAgent`, `company` and `abuse`, and the paid members inside `location` and `asn`, such as `location.city` and `asn.type`; a free key's answers past its organization's full answers for the UTC day are the basics too, and fail the lookup as `quota_exceeded`. A field the answer leaves out is `undefined`, which means "not in this answer" rather than "checked, and no": every one reads that way, the flags, `company` and `abuse` included, and `result.raw` has a member only when the API sent it.
+The basics, what a free key answers, leave out `isVpn`, `isHosting`, `isCdn`, the four proxy flags, `isBot`, `isCarrier`, `isSatellite` and the five service flags, the detail behind them, `userAgent`, `company` and `abuse`, and the paid members inside `location` and `asn`, such as `location.city` and `asn.type`. A field the answer leaves out is `undefined`, which means "not in this answer" rather than "checked, and no": every one reads that way, the flags, `company` and `abuse` included, and `result.raw` has a member only when the API sent it.
 
 ```js
 req.internetdata.result?.isVpn ?? false   // when you only want the flag
