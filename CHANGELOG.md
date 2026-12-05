@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.3 - 2026-12-05
+
+### Features
+
+- Require @internetdata/internetdata 3.3.0: isIspproxy and ispproxy ([`1f1ebf2`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/1f1ebf20f165dee75c4deb810dc38b1a26169a31))
+
+### Fixes
+
+- Docs: a free key answers the basics on its quota ([`a24a6a0`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/a24a6a0ca78f84695951dc3de3c1db7f5ce4b702))
+
 ## 2.0.2 - 2026-12-03
 
 ### Features
