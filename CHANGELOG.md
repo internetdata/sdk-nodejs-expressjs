@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.4 - 2026-12-07
+
+### Features
+
+- Require @internetdata/internetdata 3.4.0: a spent quota's 429 is logged once a minute ([`5382f6c`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/5382f6cb21e061a31df9d365fd25df353eb861ab))
+
 ## 2.0.3 - 2026-12-05
 
 ### Features
