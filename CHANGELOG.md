@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.5 - 2026-12-08
+
+### Fixes
+
+- Require @internetdata/internetdata 3.4.1: allowBots sends the User-Agent of 36 more named crawlers ([`9314545`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/931454551149212c5a27db6f3dc15a65e7c59276))
+
 ## 2.0.4 - 2026-12-07
 
 ### Features
