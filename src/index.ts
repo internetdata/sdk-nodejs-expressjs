@@ -1,4 +1,4 @@
-import { bindSelectors, createCore } from '@internetdata/internetdata/middleware';
+import { bindSelectors, createCore, warnUnknownOptions } from '@internetdata/internetdata/middleware';
 import type { IpSelector, Lookup, MiddlewareOptions } from '@internetdata/internetdata/middleware';
 
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
@@ -39,6 +39,7 @@ export interface Options extends MiddlewareOptions<Request> {
  * `failClosed`.
  */
 export function internetdata(options: Options = {}): RequestHandler {
+    warnUnknownOptions(options, Object.keys(ADAPTER_OPTIONS));
     const core = createCore<Request>(options, defaultIpSelector, selectors.userAgentSelector);
     const onBlocked = options.onBlocked ?? refuse;
     return (req: Request, res: Response, next: NextFunction) => {
@@ -56,6 +57,11 @@ export function internetdata(options: Options = {}): RequestHandler {
         }, next);
     };
 }
+
+// Typed over the interface, so `tsc` fails once Options gains a key this list lacks.
+const ADAPTER_OPTIONS: Record<Exclude<keyof Options, keyof MiddlewareOptions<Request>>, true> = {
+    onBlocked: true,
+};
 
 const view = (req: Request) => ({
     header: (name: string) => {

@@ -165,6 +165,8 @@ app.use(internetdata({ apiKey: KEY, skip: (req) => req.path.startsWith('/static'
 
 If you already hold an `InternetData` client, pass it as `client` and the middleware will share it rather than building a second cache.
 
+An option the middleware does not read, such as `blockConditon` or `block_condition`, does nothing, so it is reported through `onWarn` (`console.warn` by default) when the middleware is built, naming the option it may have meant.
+
 Beyond a few million distinct visitors a day, stop calling the API per request: look addresses up locally in [our databases](https://internetdata.io/databases) instead.
 
 ## Absent is not false
