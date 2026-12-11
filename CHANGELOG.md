@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.6 - 2026-12-11
+
+### Features
+
+- Warn at build of an option it does not read, on @internetdata/internetdata 3.5.0 ([`0ee6947`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/0ee6947c92577f05045db7965d0af0041189871b))
+
 ## 2.0.5 - 2026-12-08
 
 ### Fixes
