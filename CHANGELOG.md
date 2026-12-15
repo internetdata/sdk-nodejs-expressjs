@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.7 - 2026-12-15
+
+### Fixes
+
+- Require @internetdata/internetdata 3.5.1: an empty error message falls back to the API's rc ([`d426d32`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/d426d325bbf73e420057b689ff5b9045dc49e918))
+- README: a paid plan, at the volume you need, with no plan named ([`674a35b`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/674a35b20dd5720ddb209fcaeacb1706e83f83bc))
+- Test corpus: two more crawler terms ([`9f7bac6`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/9f7bac60a378907081fb78bc5ebb0d75bb2e6f25))
+- Test corpus: five more crawler terms ([`bb2d83f`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/bb2d83fc28f763dac2b647f57bffe740bf009c02))
+- README: a header selector believes that header on every connection ([`cdf9832`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/cdf9832908b16edb09210086e582e343f35ce235))
+- Test corpus: seven more crawler terms ([`d79aa5e`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/d79aa5e29b15943ffbe55dcd41adb70475210598))
+
 ## 2.0.6 - 2026-12-11
 
 ### Features
