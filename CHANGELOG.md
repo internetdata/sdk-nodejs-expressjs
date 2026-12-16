@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.8 - 2026-12-16
+
+### Features
+
+- Require @internetdata/internetdata 3.6.0: block on isPlace and place ([`fed2582`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/fed258213a84abebc39c383c10df484b981963b3))
+
 ## 2.0.7 - 2026-12-15
 
 ### Fixes
