@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.9 - 2026-12-21
+
+### Fixes
+
+- Require @internetdata/internetdata 3.6.1: a NaN bound is refused when it is built ([`67f967c`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/67f967c82c70d1e842a67c37c3172df43434f713))
+- Test corpus: six more crawler terms ([`6981cab`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/6981cab1b514871ea861fe7b03f9762cc7af3887))
+- Test corpus: six more crawler terms ([`a6d8d9a`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/a6d8d9a26193bce1fbe6ed5c01501003fb2d061c))
+- Test corpus: seven more crawler terms ([`4f274d7`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/4f274d792452d1937adf4049ce40d77ae1436bd5))
+- Test corpus: two more crawler terms, and seven agents that are no crawler ([`2ee9ace`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/2ee9ace700eaeb7baf080dc41e962373655f2cbb))
+- Test corpus: a bogon's is_place and place, and four more crawler terms ([`04b8615`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/04b8615b9eb7152e5b1993ce245235b19a90c857))
+
 ## 2.0.8 - 2026-12-16
 
 ### Features
