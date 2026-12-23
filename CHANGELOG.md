@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.11 - 2026-12-23
+
+### Fixes
+
+- Require @internetdata/internetdata 3.6.3: its calls are sent under Deno too ([`e1c3393`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/e1c33933b6db1a948cca70102b16fbd6dfcaf972))
+
 ## 2.0.10 - 2026-12-23
 
 ### Fixes
