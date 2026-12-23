@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.10 - 2026-12-23
+
+### Fixes
+
+- Require @internetdata/internetdata 3.6.2: the middleware warns once of a non-public client address, whatever the address ([`48438dc`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/48438dc3df582e3527baaaec604b42bea0f77544))
+- README: an address with no key has a quota of its own too ([`59ed96b`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/59ed96bf5b2a8dfac085aea6106107186ccaf5fe))
+
 ## 2.0.9 - 2026-12-21
 
 ### Fixes
