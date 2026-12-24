@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.13 - 2026-12-24
+
+### Features
+
+- Require @internetdata/internetdata 3.8.0: lookups say when a crawler's agent was withheld, and an empty entry in a condition list no longer matches everything ([`de313bf`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/de313bfb7fe7648d289b286cfff2d2f5c6d1c917))
+
 ## 2.0.12 - 2026-12-24
 
 ### Features
