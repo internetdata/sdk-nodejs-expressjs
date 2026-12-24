@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.12 - 2026-12-24
+
+### Features
+
+- Require @internetdata/internetdata 3.7.0: a refused key and a failed lookup are logged, and a long User-Agent no longer gets past a block ([`7413c44`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/7413c446abbf84d3cc25571d9409d247001afc45))
+
+### Fixes
+
+- Hand an onBlocked that throws or rejects to your error handler ([`c38f2cb`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/c38f2cb2730789fc6e1b9fd8b29789667defe277))
+- Refuse a request whose onBlocked rejects with no error, or with 'route' or 'router' ([`22b3c84`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/22b3c8401fdbb72b5305cd64ed1e52a1f8a4a247))
+
 ## 2.0.11 - 2026-12-23
 
 ### Fixes
