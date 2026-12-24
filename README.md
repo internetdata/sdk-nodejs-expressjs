@@ -48,18 +48,31 @@ app.use(internetdata({
 A condition is written in the shape of a result, and only the members you name are considered, so it can refuse on anything in the answer. The country works on every plan, and so do `isTor`, `isRelay` and `isAnycast`; the others here need a paid plan that includes them:
 
 ```js
-blockCondition: { asn: { type: 'hosting' } }                          // the network's type
+blockCondition: { asn: { type: 'education' } }                        // a school or university network
 blockCondition: [{ isAnycast: true }, { isSatellite: true }]          // anycast and satellite space
 blockCondition: { isBot: true }                                       // crawlers, monitors and scanners
-blockCondition: [{ isHosting: true }, { isCdn: true }]                // traffic from servers, not people
-blockCondition: [{ isVpn: true }, { isTor: true }, { isResproxy: true }]  // anonymity: a list is OR
+blockCondition: { isCdn: true }                                       // content delivery networks
+blockCondition: [{ isVpn: true }, { isTor: true }]                    // anonymity: a list is OR
 blockCondition: { isIspproxy: true }                                  // an ISP proxy, apart from a datacenter proxy
 blockCondition: { place: { category: 'airport' } }                    // an airport's network
 blockCondition: { isVpn: true, vpn: { provider: 'nordvpn' } }         // one provider
-blockCondition: { resproxy: { hits: { gte: 5 } } }                    // a numeric threshold
+blockCondition: { dcproxy: { hits: { gte: 5 } } }                     // a numeric threshold
 ```
 
 Values are matched by equality, strings without regard to case. An array means any-of. `{ gte, gt, lte, lt }` compares numbers, and every bound you give must hold, so two of them are a range. A member the answer holds as a list matches when any one element does, every member of an object term on the same element: `{ web: { port: 443 } }`, `{ pubproxy: { protocols: 'socks5' } }`. Members you set to `false` or `null` are ignored, so a condition states the signals you act on; one that constrains nothing would match every request, and is refused when the middleware is created rather than silently blocking all your traffic.
+
+A rule on residential proxies (`isResproxy`, `resproxy.hits`) or on hosting (`isHosting`, `asn.type`) also refuses people on iCloud Private Relay, Apple's service for iPhone and Mac users, whose addresses are often seen as both. To act on either, leave it out of `blockCondition` and decide in your own handler, testing `isRelay` first:
+
+```js
+app.post('/signup', (req, res) => {
+    const { result } = req.internetdata;
+    if (!result?.isRelay && (result?.isResproxy || result?.isHosting)) {
+        res.status(403).json({ error: 'please turn off your proxy' });
+        return;
+    }
+    res.json({ ok: true });
+});
+```
 
 Replace the refusal with `onBlocked`:
 
@@ -70,6 +83,8 @@ app.use(internetdata({
     onBlocked: (req, res) => res.status(451).render('unavailable'),
 }));
 ```
+
+An `onBlocked` that throws, or returns a promise that rejects, goes to your error handler.
 
 ## Let a verified crawler through
 
@@ -126,6 +141,10 @@ If the address resolves to a private one, the middleware says so once on `consol
 ## When a lookup fails
 
 The request is let through, and the reason is recorded on `req.internetdata.error`. Our outage should not become yours, so a network failure, a rate limit or a rejected key all fail open.
+
+Each failure that leaves a request unchecked is logged, at most once a minute per middleware, naming its kind and whether the request was let through or refused. A refused key (`unauthorized` or `forbidden`) goes at error level to `console.error`, or your `onError`, since nothing is checked until you set one that works. `network`, `server_error` and `rate_limited` go as warnings to `console.warn`, or your `onWarn`. No line holds the address or anything from the request, and a `bad_request` isn't logged, since a visitor can cause one.
+
+With no API key, or a blank one, and no `client` of your own, the middleware says so once when it is created: lookups then run on the small quota your server's own address has, with the basic fields alone.
 
 ```js
 app.get('/', (req, res) => {
