@@ -466,7 +466,7 @@ test('a condition that constrains nothing is refused at construction', () => {
 // A key it does not read did nothing: a misspelled `blockCondition` blocked nobody without a word.
 test('a key the middleware does not read warns once at construction, naming the options', () => {
     const warned = [];
-    internetdata({ blockConditon: { isVpn: true }, onWarn: (message) => warned.push(message) });
+    internetdata({ apiKey: 'key', blockConditon: { isVpn: true }, onWarn: (message) => warned.push(message) });
     assert.deepEqual(warned, [
         'internetdata: unknown option "blockConditon", which does nothing. The options are allowBots, '
         + 'apiKey, baseUrl, blockCondition, cache, client, failClosed, ipSelector, onBlocked, onError, '
