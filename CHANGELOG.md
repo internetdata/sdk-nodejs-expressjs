@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.14 - 2026-12-25
+
+### Fixes
+
+- Require @internetdata/internetdata 3.8.1: a condition list entry that names nothing is refused, and allowBots knows seven more crawlers ([`9fbb515`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/9fbb515e0e0c0928835a1d296186b76aa20f9aac))
+
 ## 2.0.13 - 2026-12-24
 
 ### Features
