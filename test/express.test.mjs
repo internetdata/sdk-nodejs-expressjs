@@ -679,3 +679,19 @@ test('allowBots sends only a crawler\'s User-Agent, at most four an address', as
         globalThis.fetch = realFetch;
     }
 });
+
+// The README's check for a crawler whose agent was not sent, run as written. A paid plan serves `bot`, `{}`
+// for an address that is no bot's, and a plan without it leaves the member out.
+test('the README\'s withheld-agent check refuses only where bot was served and is not verified', async () => {
+    const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+    const snippet = /```js\n(app\.use\([^`]*agentWithheld[^`]*)```/.exec(readme)[1];
+    // A crawler's name past the cut, so the lookup goes without the agent.
+    const padded = `${'x'.repeat(1100)} Googlebot`;
+    for (const [body, status] of [[{ ...PAID, bot: {} }, 403], [{ ...PAID, bot: { verified: true } }, 200], [FREE, 200]]) {
+        const call = await serve((app) => {
+            app.use(internetdata({ client: stubClient(body).client, ipSelector: fixedIp, allowBots: true, onWarn: () => {} }));
+            new Function('app', snippet)(app);
+        });
+        assert.equal((await call({ 'user-agent': padded })).status, status, JSON.stringify(body.bot));
+    }
+});
