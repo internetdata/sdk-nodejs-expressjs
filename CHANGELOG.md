@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.17 - 2026-12-28
+
+### Features
+
+- Require @internetdata/internetdata 3.10.0: a proxy says how it matched, a rejecting onWarn or onError no longer ends the process, and allowBots knows five more crawlers ([`ad78c16`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/ad78c167149a07fbe7a88846d40405c2706a38be))
+
 ## 2.0.16 - 2026-12-27
 
 ### Fixes
