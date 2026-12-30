@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.19 - 2026-12-30
+
+### Features
+
+- Require @internetdata/internetdata 3.11.0: an async ipSelector is awaited, changing an answer no longer changes the cached one, a base URL with an @ past its host is refused, and allowBots knows three more crawlers ([`418f890`](https://github.com/internetdata/sdk-nodejs-expressjs/commit/418f8900f6347bfd9041f9386e8976bbc6770926))
+
 ## 2.0.18 - 2026-12-29
 
 ### Fixes
