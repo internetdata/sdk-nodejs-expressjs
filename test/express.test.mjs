@@ -695,3 +695,22 @@ test('the README\'s withheld-agent check refuses only where bot was served and i
         assert.equal((await call({ 'user-agent': padded })).status, status, JSON.stringify(body.bot));
     }
 });
+
+// Plain JavaScript can pass an `async` ipSelector. What it resolves to is checked, and one that rejects fails the
+// request, so the route never runs for a visitor nobody looked up.
+test('an async ipSelector is waited for, and one that rejects fails the request', async () => {
+    const { client: client, asked: asked } = stubClient(PAID);
+    const visit = async (ipSelector) => {
+        const call = await serve((app) => {
+            app.use(internetdata({ client: client, ipSelector: ipSelector, blockCondition: { isVpn: true } }));
+            app.use((_err, _req, res, _next) => res.status(500).json({}));
+        });
+        return (await call()).status;
+    };
+    assert.equal(await visit(async () => PUBLIC_IP), 403);
+    assert.equal(await visit(async () => {
+        throw new Error('edge down');
+    }), 500);
+    assert.equal(await visit(() => Promise.reject(undefined)), 500);
+    assert.deepEqual(asked, [PUBLIC_IP]);
+});
